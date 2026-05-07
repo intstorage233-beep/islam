@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamic App</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+font-family:sans-serif;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+overflow-x:hidden;
+}
+
+header{
+background:rgba(0,0,0,0.4);
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+backdrop-filter:blur(10px);
+}
+
+header h1{
+margin:0;
+font-size:28px;
+color:gold;
+}
+
+.settings-btn{
+background:#ff9800;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+font-size:18px;
+color:white;
+cursor:pointer;
+}
+
+.menu{
+display:none;
+position:fixed;
+top:70px;
+left:20px;
+background:#1e1e1e;
+padding:15px;
+border-radius:15px;
+width:220px;
+box-shadow:0 0 15px rgba(0,0,0,0.5);
+z-index:100;
+}
+
+.menu button,
+.menu a{
+display:block;
+width:100%;
+margin:10px 0;
+padding:12px;
+background:#333;
+color:white;
+border:none;
+border-radius:10px;
+text-decoration:none;
+font-size:16px;
+cursor:pointer;
+}
+
+.home{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+padding:40px 20px;
+text-align:center;
+border-radius:25px;
+font-size:24px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+transform:scale(1.05);
+background:rgba(255,255,255,0.2);
+}
+
+.section{
+display:none;
+padding:20px;
+}
+
+.book{
+max-width:700px;
+margin:auto;
+background:white;
+color:black;
+padding:40px;
+border-radius:20px;
+min-height:300px;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+position:relative;
+}
+
+.page-number{
+position:absolute;
+bottom:15px;
+left:20px;
+font-size:18px;
+}
+
+.controls{
+text-align:center;
+margin-top:20px;
+}
+
+.controls button{
+background:#ff5722;
+border:none;
+padding:12px 20px;
+margin:10px;
+font-size:18px;
+color:white;
+border-radius:12px;
+cursor:pointer;
+}
+
+.list-box{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:20px;
+margin:20px auto;
+max-width:700px;
+line-height:2;
+font-size:22px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+color:#ccc;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌙 Islamic App 🌙</h1>
+<button class="settings-btn" onclick="toggleMenu()">⚙️</button>
+</header>
+
+<div class="menu" id="menu">
+<button onclick="toggleMusic()">🎵 Music ON/OFF</button>
+<button onclick="toggleFlipSound()">📖 Flip Sound ON/OFF</button>
+<a href="https://youtube.com/@islamki-awaz?si=8DE2PlT5xZ7MtgUc" target="_blank">❤️ Support Us</a>
+<a href="mailto:savemoneysavelife786123@gmail.com">📧 Contact Us</a>
+<button onclick="logout()">🚪 Logout</button>
+</div>
+
+<div class="home" id="home">
+<div class="card" onclick="openSection('hadees')">📖 Hadees</div>
+<div class="card" onclick="openSection('namaz')">🕌 Namaz</div>
+<div class="card" onclick="openSection('wuzu')">💧 Wuzu</div>
+<div class="card" onclick="location.reload()">🏠 Home</div>
+</div>
+
+<div class="section" id="hadees">
+<div class="book">
+<div id="hadeesText"></div>
+<div class="page-number" id="pageNo"></div>
+</div>
+
+<div class="controls">
+<button onclick="prevPage()">⬅️ Previous</button>
+<button onclick="nextPage()">Next ➡️</button>
+</div>
+</div>
+
+<div class="section" id="namaz">
+<div class="list-box">
+<h2>🕌 Namaz Farz</h2>
+فجر = 2 فرض<br>
+ظہر = 4 فرض<br>
+عصر = 4 فرض<br>
+مغرب = 3 فرض<br>
+عشاء = 4 فرض
+
+<h2>✨ Namaz Sunnat</h2>
+فجر = 2 سنت<br>
+ظہر = 4 سنت + 2 سنت<br>
+مغرب = 2 سنت<br>
+عشاء = 2 سنت
+</div>
+</div>
+
+<div class="section" id="wuzu">
+<div class="list-box">
+<h2>💧 Wuzu Farz</h2>
+1. چہرہ دھونا<br>
+2. ہاتھ دھونا<br>
+3. مسح کرنا<br>
+4. پاؤں دھونا
+
+<h2>✨ Wuzu Sunnat</h2>
+بسم اللہ پڑھنا<br>
+مسواک کرنا<br>
+انگلیوں کا خلال کرنا
+</div>
+</div>
+
+<footer>
+✨ Allah Har Dil Ko Sukoon De ✨
+</footer>
+
+<audio id="bgMusic" loop>
+<source src="bg.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="flipSound">
+<source src="flip.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Firebase -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "YOUR_API_KEY",
+authDomain: "YOUR_PROJECT.firebaseapp.com",
+projectId: "YOUR_PROJECT_ID",
+storageBucket: "YOUR_PROJECT.appspot.com",
+messagingSenderId: "YOUR_SENDER_ID",
+appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+
+signInAnonymously(auth)
+.then((userCredential) => {
+currentUser = userCredential.user;
+console.log("Login Success", currentUser.uid);
+});
+
+window.saveUserData = async function(data){
+if(!currentUser) return;
+
+await setDoc(doc(db, "users", currentUser.uid), {
+lastPage: data.lastPage,
+musicOn: data.musicOn,
+time: Date.now()
+});
+
+console.log("Data Saved To Firebase");
+}
+</script>
+
+<script>
+const hadees = [
+"اللہ کی یاد دلوں کو سکون دیتی ہے۔",
+"ہر مشکل کے ساتھ آسانی ہے۔",
+"مسکرانا صدقہ ہے۔",
+"دعا عبادت کا مغز ہے۔",
+"اللہ صبر کرنے والوں کے ساتھ ہے۔",
+"بہترین انسان وہ ہے جو دوسروں کو فائدہ دے۔",
+"سچائی نجات دیتی ہے۔",
+"رحم کرو تاکہ تم پر رحم کیا جائے۔",
+"نماز دل کا سکون ہے۔",
+"اللہ بہت مہربان ہے۔"
+];
+
+while(hadees.length < 50){
+hadees.push("خوبصورت اسلامی حدیث نمبر " + (hadees.length+1));
+}
+
+let currentPage = 0;
+let musicOn = false;
+let flipOn = true;
+
+function showPage(){
+document.getElementById('hadeesText').innerHTML = hadees[currentPage];
+document.getElementById('pageNo').innerHTML = "Page " + (currentPage+1) + " / 50";
+}
+
+showPage();
+saveUserData({
+lastPage: currentPage,
+musicOn: musicOn
+});
+
+function nextPage(){
+if(currentPage < hadees.length-1){
+currentPage++;
+showPage();
+if(flipOn){
+document.getElementById('flipSound').play();
+}
+}
+}
+
+function prevPage(){
+if(currentPage > 0){
+currentPage--;
+showPage();
+if(flipOn){
+document.getElementById('flipSound').play();
+}
+}
+}
+
+function openSection(id){
+document.getElementById('home').style.display='none';
+
+let sections = document.querySelectorAll('.section');
+sections.forEach(sec=>sec.style.display='none');
+
+ document.getElementById(id).style.display='block';
+}
+
+function toggleMenu(){
+let menu = document.getElementById('menu');
+menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+}
+
+function toggleMusic(){
+saveUserData({
+lastPage: currentPage,
+musicOn: !musicOn
+});
+let music = document.getElementById('bgMusic');
+
+if(musicOn){
+music.pause();
+musicOn = false;
+}else{
+music.play();
+musicOn = true;
+}
+}
+
+function toggleFlipSound(){
+flipOn = !flipOn;
+alert('Flip Sound: ' + (flipOn ? 'ON' : 'OFF'));
+}
+
+function logout(){
+alert('Logout Successful');
+location.reload();
+}
+</script>
+
+</body>
+</html>
